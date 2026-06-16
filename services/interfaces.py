@@ -52,5 +52,5 @@ class ComparisonServiceInterface(ABC):
         ...
 
     @abstractmethod
-    def ssim_compare(self, original: Path, target: Path) -> float:
+    def ssim_compare(self, original: Path, target: Path, tampered_indices: list[int] | None = None) -> float:
         ...

@@ -1,7 +1,7 @@
 watermark:
-  model_card: "videoseal_0.0"            # video-specialized model (H.264 augmentation trained)
-  model_bits: 96                          # native bits of videoseal_0.0
-  payload_bits: 96                        # must be <= model_bits; SHA-256[:12] = 96 bits
+  model_card: "chunky_seal"              # ChunkySeal: 1024-bit model with 3× redundancy + CRC
+  model_bits: 1024                        # native bits of chunky_seal
+  payload_bits: 1024                      # full SHA-256 (32 bytes) embedded via _build_payload_1024
   hamming_threshold: 28                   # allow up to 28-bit Hamming distance for noise-tolerant match
 
 erasure:

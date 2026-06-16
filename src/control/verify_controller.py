@@ -152,11 +152,12 @@ class VerifyController:
         phash_result = self._cmp.phash_compare(reconstructed_path, video_path, self._phash_thresh)
         state.stop("phash_compare")
 
-        state.start("ssim_compare")
-        ssim_score = self._cmp.ssim_compare(reconstructed_path, video_path)
-        state.stop("ssim_compare")
-
         tampered = phash_result["tampered_frames"]
+        tampered_indices = [f["frame_index"] for f in tampered]
+
+        state.start("ssim_compare")
+        ssim_score = self._cmp.ssim_compare(reconstructed_path, video_path, tampered_indices)
+        state.stop("ssim_compare")
         frame_count = phash_result["frame_count"]
         tampered_ratio = len(tampered) / frame_count if frame_count > 0 else 0
 

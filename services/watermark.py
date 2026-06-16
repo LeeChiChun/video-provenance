@@ -11,8 +11,8 @@ from .interfaces import WatermarkServiceInterface
 
 _MODEL_CACHE: dict = {}
 
-# prefer MPS (Apple Silicon) for faster inference; fallback to CPU
-_DEVICE = torch.device("mps") if torch.backends.mps.is_available() else torch.device("cpu")
+device = "cuda" if torch.cuda.is_available() else "cpu"
+_DEVICE = torch.device(device)
 print(f"[VideoSeal] using device: {_DEVICE}")
 
 

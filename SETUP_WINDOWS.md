@@ -110,15 +110,21 @@ python verify.py test_videos\sample_480p_wm.mp4
 
 ## 環境變數清單
 
-目前專案**不需要** `.env` 環境變數。所有設定集中在 `config.yaml`。
+| 變數名稱 | 用途 | 必填 |
+|---------|------|------|
+| `HF_TOKEN` | HuggingFace access token，下載 ChunkySeal 模型時需要 | **是** |
+| `IPFS_NODE_0` | 節點 0 API URL | 否（預設 `http://127.0.0.1:5001`）|
+| `TORCH_DEVICE` | 強制指定裝置 | 否（自動偵測 CUDA/CPU）|
 
-若未來需要：
+### 設定 HF_TOKEN
 
-| 變數名稱 | 用途 | 預設值 |
-|---------|------|--------|
-| `IPFS_NODE_0` | 節點 0 API URL | `http://127.0.0.1:5001` |
-| `IPFS_NODE_1` | 節點 1 API URL | `http://127.0.0.1:5002` |
-| `TORCH_DEVICE` | 強制指定裝置 | 自動偵測 |
+```cmd
+set HF_TOKEN=你的token
+```
+
+Token 取得方式：https://huggingface.co/settings/tokens（需登入 HuggingFace，建立 Read 權限的 token）
+
+> **注意**：此環境變數僅在當前 CMD 視窗有效。若要永久設定，請至「系統內容 → 進階 → 環境變數」新增。
 
 ---
 

@@ -36,25 +36,31 @@ class PHashSSIMComparisonService(ComparisonServiceInterface):
             "frame_count": n,
         }
 
-    def ssim_compare(self, original: Path, target: Path) -> float:
+    def ssim_compare(self, original: Path, target: Path, tampered_indices: list[int] | None = None) -> float:
+        if tampered_indices is not None and len(tampered_indices) == 0:
+            print("  [SSIM] 0 tampered frames → skipped, score=1.0")
+            return 1.0
+
         t0 = time.perf_counter()
         orig_frames = _extract_frames(original)
         tgt_frames = _extract_frames(target)
-
         n = min(len(orig_frames), len(tgt_frames))
+
+        indices = [i for i in tampered_indices if i < n] if tampered_indices is not None else list(range(n))
+
         scores = []
-        for i in range(n):
+        for i in indices:
             o = cv2.cvtColor(orig_frames[i], cv2.COLOR_RGB2GRAY)
             t_ = cv2.cvtColor(tgt_frames[i], cv2.COLOR_RGB2GRAY)
-            # resize target to match original if needed
             if o.shape != t_.shape:
                 t_ = cv2.resize(t_, (o.shape[1], o.shape[0]))
             score, _ = structural_similarity(o, t_, full=True)
             scores.append(score)
 
-        ssim = float(np.mean(scores)) if scores else 0.0
+        ssim = float(np.mean(scores)) if scores else 1.0
         elapsed = time.perf_counter() - t0
-        print(f"  [SSIM] {n} frames → score={ssim:.4f} ({elapsed:.3f}s)")
+        label = f"{len(indices)}/{n} tampered" if tampered_indices is not None else f"{n}"
+        print(f"  [SSIM] {label} frames → score={ssim:.4f} ({elapsed:.3f}s)")
         return ssim
 
 
