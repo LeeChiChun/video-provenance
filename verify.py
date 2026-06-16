@@ -61,7 +61,7 @@ def main() -> None:
         print(f"Error: file not found: {video_path}")
         sys.exit(1)
 
-    cfg = yaml.safe_load(Path("config.yaml").read_text())
+    cfg = yaml.safe_load(Path("config.yaml").read_text(encoding='utf-8'))
     ctrl = _build(cfg)
     state = PipelineState()
     tmp = Path("tmp")

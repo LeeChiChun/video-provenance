@@ -26,7 +26,7 @@ ROUTING_PATH = Path("routing.json")
 
 
 def _load_config(cfg_path: Path = Path("config.yaml")) -> dict:
-    return yaml.safe_load(cfg_path.read_text())
+    return yaml.safe_load(cfg_path.read_text(encoding='utf-8'))
 
 
 def _build_controllers(cfg: dict):

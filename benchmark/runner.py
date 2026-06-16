@@ -55,7 +55,7 @@ class BenchmarkRunner:
 
         # write output
         self._output.parent.mkdir(parents=True, exist_ok=True)
-        self._output.write_text(json.dumps(results, indent=2, ensure_ascii=False))
+        self._output.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding='utf-8')
         print(f"\n[benchmark] Results written to {self._output}")
         return results
 

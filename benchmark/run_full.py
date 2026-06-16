@@ -137,12 +137,12 @@ def _print_comparison(old_rows: list[dict], new_rows: list[dict], old_label: str
 
 
 def main():
-    cfg = yaml.safe_load(CFG_PATH.read_text())
+    cfg = yaml.safe_load(CFG_PATH.read_text(encoding='utf-8'))
 
     # load old results for comparison
     old_results = []
     if OLD_RESULTS.exists():
-        old_results = json.loads(OLD_RESULTS.read_text())
+        old_results = json.loads(OLD_RESULTS.read_text(encoding='utf-8'))
         print(f"Loaded {len(old_results)} old results for comparison.")
 
     wm_svc, upload_ctrl, verify_ctrl = _build(cfg)
@@ -154,7 +154,7 @@ def main():
     print(f"{'='*60}")
 
     routing_path = Path("routing.json")
-    routing_path.write_text("{}")  # clear routing index
+    routing_path.write_text("{}", encoding='utf-8')  # clear routing index
     print("Routing index cleared.")
 
     state = PipelineState()
@@ -246,7 +246,7 @@ def main():
         "attacks": new_rows,
     }
     OUT_PATH.parent.mkdir(exist_ok=True)
-    OUT_PATH.write_text(json.dumps(full, indent=2, ensure_ascii=False))
+    OUT_PATH.write_text(json.dumps(full, indent=2, ensure_ascii=False), encoding='utf-8')
     print(f"\nResults written to {OUT_PATH}")
 
 

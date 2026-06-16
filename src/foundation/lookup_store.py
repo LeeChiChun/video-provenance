@@ -29,10 +29,10 @@ class JsonLookupStore(LookupStoreInterface):
         self._path = path
         self._path.parent.mkdir(parents=True, exist_ok=True)
         if not self._path.exists():
-            self._path.write_text("{}")
+            self._path.write_text("{}", encoding='utf-8')
 
     def get(self, short_id_hex: str) -> list[str]:
-        table = json.loads(self._path.read_text())
+        table = json.loads(self._path.read_text(encoding='utf-8'))
         entry = table.get(short_id_hex)
         if entry is None:
             return []
@@ -42,7 +42,7 @@ class JsonLookupStore(LookupStoreInterface):
         return entry.get("cids", [])
 
     def fuzzy_get(self, short_id: bytes, max_hamming: int) -> tuple[list[str], bytes]:
-        table = json.loads(self._path.read_text())
+        table = json.loads(self._path.read_text(encoding='utf-8'))
         candidate_hex = short_id.hex()
         best_dist = max_hamming + 1
         best_key = None
@@ -60,10 +60,10 @@ class JsonLookupStore(LookupStoreInterface):
         return cids, bytes.fromhex(best_key)
 
     def put(self, short_id_hex: str, cids: list[str], node_ports: list[int] | None = None) -> None:
-        table = json.loads(self._path.read_text())
+        table = json.loads(self._path.read_text(encoding='utf-8'))
         table[short_id_hex] = {
             "cids": cids,
             "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "node_ports": node_ports if node_ports is not None else [],
         }
-        self._path.write_text(json.dumps(table, indent=2))
+        self._path.write_text(json.dumps(table, indent=2), encoding='utf-8')

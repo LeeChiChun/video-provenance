@@ -32,19 +32,19 @@ class JsonRoutingStore(RoutingStoreInterface):
         self._path = path
         self._path.parent.mkdir(parents=True, exist_ok=True)
         if not self._path.exists():
-            self._path.write_text("{}")
+            self._path.write_text("{}", encoding='utf-8')
 
     def get(self, short_id_hex: str) -> str | None:
-        table = json.loads(self._path.read_text())
+        table = json.loads(self._path.read_text(encoding='utf-8'))
         return table.get(short_id_hex)
 
     def put(self, short_id_hex: str, entry_cid: str) -> None:
-        table = json.loads(self._path.read_text())
+        table = json.loads(self._path.read_text(encoding='utf-8'))
         table[short_id_hex] = entry_cid
-        self._path.write_text(json.dumps(table, indent=2))
+        self._path.write_text(json.dumps(table, indent=2), encoding='utf-8')
 
     def fuzzy_get(self, short_id: bytes, max_hamming: int) -> tuple[str | None, bytes]:
-        table = json.loads(self._path.read_text())
+        table = json.loads(self._path.read_text(encoding='utf-8'))
         candidate_hex = short_id.hex()
         best_dist = max_hamming + 1
         best_key = None
