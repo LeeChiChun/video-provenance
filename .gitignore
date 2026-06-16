@@ -1,0 +1,16 @@
+venv/
+venv311/
+__pycache__/
+*.pyc
+*.pth
+attacked_videos/
+results/
+ckpts/
+test_videos/
+.DS_Store
+*.mp4
+*.MOV
+*.mov
+ipfs_nodes/
+tmp/
+data/

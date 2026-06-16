@@ -1,0 +1,39 @@
+watermark:
+  model_card: "videoseal_0.0"            # video-specialized model (H.264 augmentation trained)
+  model_bits: 96                          # native bits of videoseal_0.0
+  payload_bits: 96                        # must be <= model_bits; SHA-256[:12] = 96 bits
+  hamming_threshold: 28                   # allow up to 28-bit Hamming distance for noise-tolerant match
+
+erasure:
+  k: 3                                   # minimum shards needed to reconstruct
+  n: 5                                   # total shards generated
+
+secret_sharing:
+  threshold: 3                           # minimum shares needed to reconstruct key
+  shares: 5                              # total key shares generated
+
+ipfs:
+  nodes:
+    - { api: "http://127.0.0.1:5001", swarm_port: 4001 }
+    - { api: "http://127.0.0.1:5002", swarm_port: 4002 }
+    - { api: "http://127.0.0.1:5003", swarm_port: 4003 }
+    - { api: "http://127.0.0.1:5004", swarm_port: 4004 }
+    - { api: "http://127.0.0.1:5005", swarm_port: 4005 }
+  timeout_sec: 30
+
+comparison:
+  ssim_threshold: 0.9                    # below this = suspicious
+  phash_frame_threshold: 10              # hamming distance above this = tampered frame
+  tampered_frame_ratio_threshold: 0.05  # if > 5% frames tampered = suspicious
+
+attack:
+  h264_crf: [23, 28, 35]
+  crop_ratios: [0.10, 0.20]
+  rotate_degrees: [-15, -5, 5, 15]
+  gaussian_sigma: [5, 15]
+  tamper:
+    start_sec: 10
+    end_sec: 15
+
+benchmark:
+  output_path: "results/results.json"

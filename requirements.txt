@@ -1,0 +1,23 @@
+av==17.0.1
+cryptography==48.0.0
+einops==0.8.2
+imagehash==4.3.2
+lpips==0.1.4
+numpy==2.4.5
+omegaconf==2.3.0
+opencv-python==4.13.0.92
+pycocotools==2.0.11
+pyshamir==1.1.0
+PyWavelets==1.9.0
+pyyaml==6.0.3
+requests==2.34.2
+safetensors==0.7.0
+scikit-image==0.26.0
+timm==0.9.16
+torch==2.12.0
+torchvision==0.27.0
+transformers==5.8.1
+zfec==1.6.0.0
+# VideoSeal installed from patched local clone (decord replaced with opencv):
+# pip install /tmp/videoseal --no-deps
+# then pip install av pycocotools
